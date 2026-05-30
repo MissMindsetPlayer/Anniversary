@@ -1,0 +1,6 @@
+{
+  "name": "Silver Jubilee Anniversary",
+  "description": "An interactive, cinematic 25th wedding anniversary celebration website for mom and dad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
