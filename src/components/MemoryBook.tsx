@@ -2,38 +2,67 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { BookOpen, ChevronLeft, ChevronRight, Flower, Heart, Sparkles } from "lucide-react";
 import { MemoryBookPage } from "../types";
+import { getImageForContent } from "../utils/imageMapper";
+import OptimizedImage from "./OptimizedImage";
 
 export default function MemoryBook() {
   const [currentPage, setCurrentPage] = useState(0);
 
-  // Curated elegant physical vintage ledger scrapbook sheets
+  // Curated elegant physical vintage ledger scrapbook sheets — a love story in 5 chapters
   const pages: MemoryBookPage[] = [
     {
       pageNumber: 1,
-      title: "पान 1: संसाराची गोड सुरुवात",
-      date: "3 जून 2001",
-      note: "या प्रवासाची सुरुवात एका साध्या हसण्याने झाली आणि मग पवित्र साक्षीने आम्ही विवाहबंधनात अडकलो. सुरुवातीला आमच्याकडे फक्त सुंदर स्वप्ने होती. भाड्याच्या घरात चटईवर काढलेले ते सुरुवातीचे दिवस, रिकाम्या हातांनी आणि खिशात पैशांशिवाय पण एकमेकांच्या हातात हात देऊन केलेला प्रवास. आमच्या मनात एकच विश्वास होता - जोपर्यंत आपण सोबत आहोत, तोपर्यंत कोणतीही अडचण आपल्याला अडवू शकणार नाही. आणि आज वळून पाहताना तो खडतर पण तितकाच सुंदर संसार किती बहरला आहे...",
+      title: "अध्याय १: प्रेमाची गोड सुरुवात",
+      date: "३ जून २००१",
+      note: "या प्रेमाच्या प्रवासाची सुरुवात एका साध्या पण गोड हसण्याने झाली. पवित्र साक्षीने आणि अग्नीच्या साक्षीने दोन जीव एकत्र आले आणि जन्मोजन्मीच्या सोबतीचे वचन दिले. भाड्याच्या छोट्याशा घरात, चटईवर बसून, रिकाम्या खिशाने पण भरलेल्या मनाने आम्ही संसाराची सुरुवात केली. आमच्याकडे फक्त एकमेकांचा हात होता आणि एक अतूट विश्वास — जोपर्यंत आपण सोबत आहोत, तोपर्यंत कोणतेही वादळ आपल्याला हारू शकणार नाही. आणि आज वळून पाहताना, त्या छोट्याशा खोलीतून किती मोठा आणि सुंदर संसार बहरला आहे.",
       stamp: "ईश्वरी वरदान",
-      imageUrl: "/src/assets/images/wedding_vintage_1780126768129.png",
+      imageUrl: getImageForContent("wedding"),
       angle: -2
     },
     {
       pageNumber: 2,
-      title: "पान 2: अपार परिश्रम आणि त्याग",
-      date: "कठोर संघर्षाची वर्षे",
-      note: "खरे प्रेम केवळ सुखाच्या क्षणात तावून सुलाखून निघत नाही. जेव्हा राजाराम अत्यंत संघर्षाच्या काळात काम करत होते, आणि सविता त्यांच्या मागे खंबीरपणे उभ्या राहून मध्यरात्री चहा बनवून, मुलांना सांभाळून, संपूर्ण घरावर प्रेमाची सावली धरून ठेवत असत, तेव्हा हे प्रेम बहरले. आमचे कपडे अगदी साधे होते, पण आमचे मन संयमाने आणि जिव्हाळ्याने भरलेले होते. साठवलेला प्रत्येक कणाकण मुलांच्या उद्याच्या उज्ज्वल भविष्याची पायाभरणी होती. प्रत्येक पुसलेला डोळा आमच्या अतुट आणि मुक वचनबद्धतेची स्वाक्षरी होता.",
-      stamp: "त्याग आणि सन्मान",
-      imageUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop",
+      title: "अध्याय २: प्रेमाला मिळाला आकार",
+      date: "२००३ — २००५",
+      note: "प्रेम हे केवळ दोन मनांचे नाते नसते, तर ते नव्या जीवाला जन्म देणारी पवित्र भावना आहे. ऋतुजाच्या आगमनाने आमच्या प्रेमाला एक नवा आकार मिळाला — तिच्या छोट्या बोटांनी आमची बोटं धरली आणि आम्हाला खऱ्या प्रेमाचा अर्थ कळला. मग सानिकाच्या गोड हसण्याने चार जणांचा सुखी संसार पूर्ण झाला. मुलींच्या दंग्याने, किलबिलाटाने आणि बहीणीच्या प्रेमळ भांडणाने आमचे घर स्वर्गासारखे बनले. प्रत्येक रात्रीची जाग आणि प्रत्येक सकाळचे हसू — हे सगळे प्रेमाचेच रूप होते.",
+      stamp: "प्रेमाचा अंकुर",
+      imageUrl: getImageForContent("babyshower"),
       angle: 1.5
     },
     {
       pageNumber: 3,
-      title: "पान 3: सोन्यासारखा रौप्य सोहळा",
-      date: "रौप्य काळ - 2026",
-      note: "आज आम्ही एका सुंदर मखमली फुलांच्या वाटेवरून चालत आहोत, जिथे लावलेली रोपे आता विशाल वटवृक्ष बनली आहेत. रात्रीच्या जाग्रणांची जागा आता एकत्र चहा पिण्याच्या सोनेरी सकाळने घेतली आहे. डोळ्यांच्या कडांवर आलेल्या सुरकुत्या हे केवळ हसण्याचे बुकमार्क आहेत, जे आमच्या 25 वर्षांच्या अतूट विश्वासाच्या आणि संसाराच्या अध्यायाची साक्ष देतात. दोन मनं, एक प्रवास जो प्रत्येक उगवत्या दिवसासोबत अधिक तरुण होतो...",
-      stamp: "25 वा रौप्य सोहळा",
-      imageUrl: "/src/assets/images/journey_walk_1780126810636.png",
+      title: "अध्याय ३: कष्टाची आणि त्यागाची जोड",
+      date: "कठोर संघर्षाची वर्षे",
+      note: "खरे प्रेम केवळ सुखाच्या क्षणात नाही, तर कष्टाच्या रात्रींमध्ये तावून सुलाखून निघते. जेव्हा राजाराम अत्यंत संघर्षाच्या काळात रात्रंदिवस काम करत होते, तेव्हा सविता त्यांच्या मागे खंबीरपणे उभ्या राहून मध्यरात्री चहा बनवत, मुलींना सांभाळत आणि संपूर्ण घरावर प्रेमाची सावली धरून ठेवत होत्या. आमचे कपडे साधे होते, पण आमचे मन प्रेमाने आणि संयमाने भरलेले होते. साठवलेला प्रत्येक कण मुलींच्या उज्ज्वल भविष्यासाठी होता. प्रत्येक पुसलेला डोळा आमच्या मुक वचनबद्धतेची स्वाक्षरी होता.",
+      stamp: "त्याग आणि सन्मान",
+      imageUrl: getImageForContent("couple_home"),
       angle: -1
+    },
+    {
+      pageNumber: 4,
+      title: "अध्याय ४: स्वप्नांचे हक्काचे घर",
+      date: "२०१९ — २०२१",
+      note: "२०१९ मध्ये कोरोनाने साऱ्या जगाला घेरले, पण आमच्या प्रेमाची ढाल अतूट होती. बाहेर भय होते, पण घरात आई-बाबांच्या प्रेमामुळे आम्ही सुरक्षित आणि आनंदी होतो. या कठीण काळातही त्यांनी एकमेकांना आधार दिला आणि मुलींना धीर दिला. मग २०२१ मध्ये, वर्षांच्या कष्टाने आणि अतूट जिद्दीने त्यांनी आमचे स्वप्नातील हक्काचे घर उभे केले. विटेवर वीट रचून त्यांनी केवळ घर नाही, तर प्रेमाचे मंदिर बांधले — जिथे प्रत्येक कोपऱ्यात आमच्या आठवणी आणि स्वप्ने वसती आहेत.",
+      stamp: "स्वप्नांचे घर",
+      imageUrl: getImageForContent("family_photo2"),
+      angle: 2
+    },
+    {
+      pageNumber: 5,
+      title: "अध्याय ५: रौप्य प्रेमकथा",
+      date: "३ जून २०२६",
+      note: "आज आम्ही प्रेमाच्या एका सुंदर मखमली वाटेवरून चालत आहोत, जिथे २५ वर्षांपूर्वी लावलेली रोपे आता विशाल वटवृक्ष बनली आहेत. रात्रीच्या जागरणांची जागा आता एकत्र चहा पिण्याच्या सोनेरी सकाळने घेतली आहे. डोळ्यांच्या कडांवर आलेल्या सुरकुत्या हे केवळ हसण्याचे बुकमार्क आहेत — आमच्या २५ वर्षांच्या अतूट प्रेमाच्या आणि विश्वासाच्या कथेची साक्ष. संपूर्ण परिवार एकत्र आहे, प्रत्येक चेहऱ्यावर हसू आहे आणि प्रत्येक हृदयात कृतज्ञता आहे. ही प्रेमकथा अजूनही लिहिली जात आहे — प्रत्येक नव्या दिवसासोबत अधिक गोड.",
+      stamp: "२५ वा रौप्य सोहळा",
+      imageUrl: getImageForContent("family_photo"),
+      angle: -1.5
+    },
+    {
+      pageNumber: 6,
+      title: "अध्याय ६: कुटुंबवत्सल जिव्हाळा",
+      date: "कुटुंबाचा आधारस्तंभ",
+      note: "संपूर्ण जिव्हाळा कुटुंबाला तुम्ही दोघांनी नेहमी एका धाग्यात गुंफून एकत्र जपले. घरात कायम जिव्हाळा आणि प्रेम राहण्यासाठी नात्यांचा हा गोड गोतावळा तुम्ही नेहमी सांभाळला आहे. एवढ्या मोठ्या आणि बहरलेल्या कुटुंबाला आजपर्यंत अत्यंत प्रेमाने आणि आदराने तुम्ही दोघांनी बांधून ठेवले आहे. या घराचा मोठा मुलगा आणि मोठी सून म्हणून जबाबदारी पेलताना, प्रत्येकाचे सुख-दुःख आपले मानून, जेवढे करता येईल तेवढे सगळे तुम्ही दोघांनी नेहमीच केले. तुमच्या याच त्यागामुळे आणि संस्कारांमुळे आमचे हे मोठे कुटुंब आज जिव्हाळ्याचे नंदनवन बनले आहे.",
+      stamp: "एकत्र कुटुंब",
+      imageUrl: getImageForContent("jivhala"),
+      angle: 1
     }
   ];
 
@@ -81,7 +110,7 @@ export default function MemoryBook() {
       >
         
         {/* Book shadow & leather margins backing */}
-        <div className="relative w-full max-w-3xl h-[600px] md:h-[480px] bg-gradient-to-b from-[#1b1916] to-[#0d0d0c] rounded-3xl p-4 shadow-[0_30px_70px_rgba(0,0,0,0.9)] border border-luxury-bronze/30">
+        <div className="relative w-full max-w-3xl h-[640px] md:h-[540px] bg-gradient-to-b from-[#1b1916] to-[#0d0d0c] rounded-3xl p-4 shadow-[0_30px_70px_rgba(0,0,0,0.9)] border border-luxury-bronze/30">
           
           {/* Internal Pages Slider */}
           <div className="relative w-full h-full bg-[#fdfaf2] rounded-2xl overflow-hidden border border-[#eae2cf] flex flex-col md:flex-row text-[#3d362d] relative shadow-[inset_0_0_40px_rgba(150,120,80,0.15)]">
@@ -113,16 +142,13 @@ export default function MemoryBook() {
                   <div className="absolute bottom-5 right-6 w-16 h-6 bg-yellow-100/40 border border-yellow-200/50 backdrop-blur-xxs rotate-[25deg] shadow-sm z-20 pointer-events-none" />
 
                   {/* Elegant photo border backing */}
-                  <div className="w-full h-64 md:h-72 p-3 bg-white border border-[#eae3d2] shadow-xl flex flex-col rounded mb-2 transform hover:scale-[1.01] transition-transform duration-300">
+                  <div className="w-full h-72 md:h-80 p-3 bg-white border border-[#eae3d2] shadow-xl flex flex-col rounded mb-2 transform hover:scale-[1.01] transition-transform duration-300">
                     <div className="overflow-hidden w-full flex-grow rounded bg-[#edece8]">
-                      <img
+                      <OptimizedImage
                         src={activePage.imageUrl}
                         alt="Vintage story shot"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover grayscale-[35%] hover:grayscale-0 transition-all duration-500"
-                        onError={(e) => {
-                          e.currentTarget.src = `https://picsum.photos/seed/story${currentPage}/500/500?blur=1`;
-                        }}
+                        className="w-full h-full object-contain object-top grayscale-[35%] hover:grayscale-0 transition-all duration-500"
                       />
                     </div>
                     {/* Caption area */}
@@ -138,10 +164,10 @@ export default function MemoryBook() {
                 </div>
 
                 {/* NOTEBOOK CONTENT TEXT SIDE */}
-                <div className="flex-1 p-6 md:p-8 flex flex-col justify-between items-start bg-gradient-to-r from-transparent to-[#faf4df]">
+                <div className="flex-1 p-6 md:p-8 flex flex-col justify-between items-start bg-gradient-to-r from-transparent to-[#faf4df] overflow-y-auto">
                   
                   {/* Lined Notebook background lines */}
-                  <div className="absolute inset-0 bg-[linear-gradient(rgba(100,80,60,0.05)_1px,transparent_1px)] bg-[size:100%_24px] pointer-events-none" />
+                  <div className="absolute inset-0 bg-[linear-gradient(rgba(100,80,60,0.05)_1px,transparent_1px)] bg-[size:100%_26px] pointer-events-none" />
 
                   <div className="relative z-10 w-full">
                     {/* Top Date page indicator */}
@@ -155,11 +181,11 @@ export default function MemoryBook() {
                     </div>
 
                     {/* Styled Handwriting text */}
-                    <h4 className="font-serif-lux text-lg text-[#523d22] font-semibold tracking-wide mb-3">
+                    <h4 className="font-serif-lux text-lg text-[#523d22] font-semibold tracking-wide mb-4 leading-snug">
                       {activePage.title}
                     </h4>
 
-                    <p className="font-garamond italic text-[#594d3c] text-lg leading-relaxed tracking-wider align-justify indent-8 first-letter:text-3xl first-letter:font-serif-lux first-letter:float-left first-letter:mr-2 first-letter:text-[#A20021]">
+                    <p className="font-garamond italic text-[#594d3c] text-[15px] leading-[1.85] tracking-wide text-justify indent-8 first-letter:text-3xl first-letter:font-serif-lux first-letter:float-left first-letter:mr-2 first-letter:text-[#A20021] first-letter:leading-none">
                       {activePage.note}
                     </p>
                   </div>

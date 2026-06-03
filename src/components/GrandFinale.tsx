@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Sparkles, Heart, Star } from "lucide-react";
+import { getImageForContent, getAllImages } from "../utils/imageMapper";
+import OptimizedImage from "./OptimizedImage";
 
 export default function GrandFinale() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -10,12 +12,7 @@ export default function GrandFinale() {
   const [climaxPhase, setClimaxPhase] = useState<"flying" | "assembled" | "portrait">("flying");
 
   // Core visual assets
-  const photosArray = [
-    "/src/assets/images/wedding_vintage_1780126768129.png",
-    "/src/assets/images/journey_walk_1780126810636.png",
-    "/src/assets/images/anniversary_hero_1780126747048.png",
-    "/src/assets/images/family_portrait_1780126789939.png"
-  ];
+  const photosArray = getAllImages().slice(0, 10);
 
   // Stage timeline sequence
   useEffect(() => {
@@ -314,16 +311,13 @@ export default function GrandFinale() {
                       initial={{ opacity: 0, x: startX, y: startY, rotate: (idx % 2 === 0 ? -15 : 15) }}
                       animate={{ opacity: 1, x: 0, y: 0, rotate: (idx % 2 === 0 ? 5 : -5) }}
                       transition={{ duration: 2.2, type: "spring", stiffness: 35 }}
-                      className="w-40 h-40 p-2 bg-gradient-to-b from-[#2b2b2b] to-black border border-white/20 shadow-2xl rounded-xl overflow-hidden hover:scale-115 transition-transform duration-300"
+                      className="w-40 h-48 p-2 bg-gradient-to-b from-[#2b2b2b] to-black border border-white/20 shadow-2xl rounded-xl overflow-hidden hover:scale-115 transition-transform duration-300"
                     >
-                      <img
+                      <OptimizedImage
                         src={ph}
                         alt="Anniversary milestone flying element"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover rounded-lg"
-                        onError={(e) => {
-                          e.currentTarget.src = `https://picsum.photos/seed/final${idx}/250/250`;
-                        }}
+                        className="w-full h-full object-contain object-top rounded-lg"
                       />
                     </motion.div>
                   );
@@ -391,12 +385,12 @@ export default function GrandFinale() {
                   <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-luxury-gold z-20" />
                   <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-luxury-gold z-20" />
 
-                  <div className="relative h-[430px] rounded-2xl overflow-hidden border border-white/5 bg-[#121212]">
+                  <div className="relative h-[480px] rounded-2xl overflow-hidden border border-white/5 bg-[#121212]">
                     <img
-                      src="/src/assets/images/family_portrait_1780126789939.png"
+                      src={getImageForContent("whole_family")}
                       alt="Anniversary Grand Family Portrait"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-103"
+                      className="w-full h-full object-contain object-top transition-transform duration-1000 group-hover:scale-103"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none z-10" />
 
@@ -458,7 +452,7 @@ export default function GrandFinale() {
                   तुमची लाडकी मुले,
                 </p>
                 <div className="text-xl text-white font-semibold font-garamond">
-                  अंजली आणि सोहम
+                  ऋतुजा आणि सानिका
                 </div>
               </div>
               <div className="text-right flex items-center gap-1.5 text-xxs text-[#C0C0C0] font-sans tracking-[0.3em] uppercase animate-pulse">

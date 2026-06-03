@@ -2,42 +2,45 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { FamilyMember } from "../types";
 import { Sparkles, Trophy, Users, Heart, GraduationCap, Code, ShieldCheck, X } from "lucide-react";
+import { getImageForContent } from "../utils/imageMapper";
+import { getAllImages } from "../utils/imageMapper";
+import OptimizedImage from "./OptimizedImage";
 
 export default function FamilyLegacy() {
   const [selectedMember, setSelectedMember] = useState<FamilyMember | null>(null);
 
-  // Custom family profiles with heartfelt milestone tributes
+  // Custom family profiles with heartfelt milestone tributes using real individual portraits
   const familyMembers: FamilyMember[] = [
     {
       id: "father",
       name: "राजाराम",
       role: "वडील (कुटुंबप्रमुख)",
-      bio: "राजाराम हे एका शांत आणि भक्कम पर्वतासारखे आहेत, ज्यांच्या छायेत आमचे कुटुंब बहरले. एक महत्त्वाकांक्षी तरुण म्हणून सुरुवात करण्यापासून ते संसाराची व व्यवसायाची 25 वर्षे अत्यंत सचोटीनं, धीराने व यशाने पार पाडण्यापर्यंत, ते नेहमीच आमचे रक्षणकर्ते आणि आधारस्तंभ राहिले आहेत. 'माझ्या पत्नीच्या साथीने मला पूर्णत्व दिले आणि माझ्या मुलांचे हसू हाच माझा रोजचा विजय आहे.'",
-      imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+      bio: "राजाराम हे बडबडे, भोळे, सज्जन आणि भक्कम पर्वतासारखे व्यक्तिमत्त्व आहेत, ज्यांच्या छायेत आमचे कुटुंब बहरले आहे. एक महत्त्वाकांक्षी तरुण म्हणून सुरुवात करून त्यांनी संसाराची आणि व्यवसायाची २५ वर्षे अत्यंत सचोटीने, धीराने व यशस्वीपणे पार पाडली आहेत. ते नेहमीच आमच्या कुटुंबाचे रक्षणकर्ते आणि आधारस्तंभ राहिले आहेत. 'माझ्या पत्नीच्या साथीने मला पूर्णत्व दिले आणि माझ्या मुलांचे हसू हाच माझा रोजचा विजय आहे.' ❤️",
+      imageUrl: getImageForContent("father"),
       generation: 1
     },
     {
       id: "mother",
       name: "सविता",
       role: "आई (कुटुंबस्वामिनी)",
-      bio: "सविता या आमच्या घराला प्रेमाने आणि मायेने एकत्र ठेवणारी ऊबदार ज्योत आहेत. घरातल्या प्रत्येकाच्या आरोग्याचा, सुखाचा विचार करून त्यांनी नोकरी, गृहव्यवस्थापन आणि मुलांचे संस्कार अत्यंत उत्कृष्टपणे सांभाळले. 'राजाराम सोबतचे माझे 25 वर्षांचे सोनेरी नाते हा माझा सर्वात मौल्यवान जिव्हाळा आहे, आणि आमची मुले हाच आमचा खरा वारसा आहे.'",
-      imageUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop",
+      bio: "सविता या आमच्या घराला प्रेमाने, मायेने आणि जिव्हाळ्याने एकत्र ठेवणारी ऊबदार ज्योत आहेत. स्वतःच्या कष्टाने कमावून घराची जबाबदारी समर्थपणे सांभाळणाऱ्या त्या एक स्वाभिमानी, स्वतंत्र आणि कर्तव्यदक्ष व्यक्तिमत्त्व आहेत. अंगणवाडी सेविका म्हणून त्यांनी आपल्या कामात प्रामाणिकपणे योगदान दिले आहे. घरातील प्रत्येकाच्या आरोग्याचा, सुखाचा आणि प्रगतीचा विचार करत त्यांनी नोकरी, गृहव्यवस्थापन आणि मुलींचे संस्कार अत्यंत उत्कृष्टपणे जपले आहेत.त्या नेहमी म्हणतात, 'राजारामसोबतचे माझे २५ वर्षांचे सोनेरी नाते हा माझा सर्वात मौल्यवान जिव्हाळा आहे, आणि आमच्या मुली हाच आमचा खरा वारसा आहेत.'❤️🌸 ",
+      imageUrl: getImageForContent("mother"),
       generation: 1
     },
     {
       id: "daughter",
-      name: "अंजली",
+      name: "ऋतुजा",
       role: "मोठी मुलगी",
-      bio: "अंजली ही सविता आणि राजाराम यांच्या प्रेमाची पहिली निशाणी असून, सध्या ती वैद्यकीय क्षेत्रात (एम.बी.बी.एस.) आपले शिक्षण घेत आहे. आई-वडिलांच्या प्रेमळ संस्कारांमुळे ती रुग्णसेवा आणि आरोग्यासाठी आपले योगदान देत आहे. 'तुमच्या प्रेमळ छत्रछायेखाली वाढल्यामुळे मला खऱ्या प्रेमाची आणि संघर्षाची व्याख्या कळाली. तुम्ही माझे आदर्श आहात.'",
-      imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300&auto=format&fit=crop",
+      bio: "ऋतुजा ही सविता आणि राजाराम यांच्या प्रेमाची पहिली निशाणी असून, सध्या ती एम.सी.ए.चे शिक्षण घेत आहे. आई-वडिलांच्या प्रेमळ संस्कारांमुळे ती प्रत्येक कामात आपले सर्वोत्तम देण्याचा प्रयत्न करते आणि आपल्या ध्येयांच्या पूर्ततेसाठी सातत्याने मेहनत घेत आहे.ती म्हणते, 'तुमच्या प्रेमळ छत्रछायेखाली वाढल्यामुळे मला खऱ्या प्रेमाची, संघर्षाची आणि कष्टाची जाणीव झाली. तुम्हीच माझे आदर्श आणि प्रेरणास्थान आहात.'❤️🌸",
+      imageUrl: getImageForContent("rutuja"),
       generation: 2
     },
     {
       id: "son",
-      name: "सोहम",
-      role: "लहान मुलगा",
-      bio: "सोहम या सुखी कुटुंबाचा सर्वात लहान व महत्त्वपूर्ण दुवा असून, तो एक हुशार सॉफ्टवेअर इंजिनिअर आहे. तो सतत नवनवीन तंत्रज्ञानाचा अभ्यास करून डिजिटल विश्वात स्वतःचे स्थान निर्माण करत आहे. 'बाबांनी मला शिस्त आणि तर्कशास्त्र शिकवले, तर आईने मला संवेदनशीलता आणि जिद्द दिली. जगातील सर्वात भारी आई-बाबांना रौप्य महोत्सवाच्या खूप खूप शुभेच्छा!'",
-      imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+      name: "सानिका",
+      role: "लहान मुलगी",
+      bio: "सानिका ही या सुखी कुटुंबातील धाकटी आणि महत्त्वाची सदस्य असून, ती हुशार, जिद्दी आणि उत्साही आहे. तिला नवनवीन तंत्रज्ञान शिकण्याची विशेष आवड असून, ती डिजिटल क्षेत्रात स्वतःचे वेगळे स्थान निर्माण करण्यासाठी सातत्याने प्रयत्नशील आहे. आई-वडिलांच्या संस्कारांमुळे ती आत्मविश्वासाने प्रत्येक आव्हानाचा सामना करते आणि आपल्या ध्येयांच्या दिशेने वाटचाल करत आहे. ती म्हणते, 'पप्पांनी मला कोणत्याही समस्येला हसत-हसत सामोरे जायला शिकवले, तर मम्मीने मला स्वाभिमानी, जिद्दी आणि कठोर बनायला शिकवले. आई-बाबांना त्यांच्या रौप्य महोत्सवानिमित्त खूप खूप शुभेच्छा!'❤️🌸",
+      imageUrl: getImageForContent("sanika"),
       generation: 2
     }
   ];
@@ -228,18 +231,26 @@ export default function FamilyLegacy() {
             </p>
 
             {/* Highlighted Family Collage link */}
-            <div className="relative rounded-2xl overflow-hidden h-40 border border-[#E5E4E2]/25 shadow-xl group">
+            <div className="relative rounded-2xl overflow-hidden h-56 border border-[#E5E4E2]/25 shadow-xl group">
               <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors duration-300 z-10" />
-              <img
-                src="/src/assets/images/family_portrait_1780126789939.png"
+              <OptimizedImage
+                src={getImageForContent("family")}
                 alt="Consolidated Family portrait background"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="w-full h-full object-contain object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute bottom-4 left-4 z-20">
                 <p className="font-serif-lux text-sm text-white font-medium">एकत्रित सुखी परिवार</p>
-                <p className="font-sans text-[9px] text-[#E2C275] tracking-widest uppercase mt-0.5">राजाराम, सविता, अंजली आणि सोहम</p>
+                <p className="font-sans text-[9px] text-[#E2C275] tracking-widest uppercase mt-0.5">राजाराम, सविता, ऋतुजा आणि सानिका</p>
               </div>
+            </div>
+            {/* Small image collage using assets folder images */}
+            <div className="mt-4 grid grid-cols-4 gap-2">
+              {getAllImages().slice(0, 8).map((img, i) => (
+                <div key={i} className="w-full h-28 overflow-hidden rounded-lg border border-white/5">
+                  <OptimizedImage src={img} alt={`family-${i}`} className="w-full h-full object-contain object-top" />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -273,17 +284,14 @@ export default function FamilyLegacy() {
               {/* Layout Content block */}
               <div className="flex flex-col items-center text-center mt-4">
                 
-                {/* Node Portrait avatar */}
+                {/* Node Portrait avatar — real individual portrait */}
                 <div className="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-[#C0C0C0] via-white to-[#8A8D96] mb-4 overflow-hidden shadow-xl">
                   <div className="w-full h-full rounded-full overflow-hidden bg-black">
-                    <img
+                    <OptimizedImage
                       src={selectedMember.imageUrl}
                       alt={selectedMember.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover grayscale-[20%]"
-                      onError={(e) => {
-                        e.currentTarget.src = `https://picsum.photos/seed/${selectedMember.id}/200/200?blur=1`;
-                      }}
                     />
                   </div>
                 </div>
@@ -333,7 +341,7 @@ function NodeBubble({ member, onClick, icon }: NodeBubbleProps) {
       onClick={onClick}
       className="group flex flex-col items-center bg-transparent border-0 outline-none cursor-pointer focus:outline-none"
     >
-      {/* Circle Photo node */}
+      {/* Circle Photo node — real individual portrait */}
       <div className="relative w-14 h-14 md:w-16 md:h-16 rounded-full p-0.5 bg-luxury-gold/35 group-hover:bg-luxury-gold group-hover:scale-110 transition-all duration-300 shadow-xl flex items-center justify-center">
         
         {/* Glow pulsing ring around */}
@@ -345,8 +353,8 @@ function NodeBubble({ member, onClick, icon }: NodeBubbleProps) {
             alt={member.name}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover transition-all duration-300 group-hover:opacity-80"
-            onError={(e) => {
-              e.currentTarget.src = `https://picsum.photos/seed/${member.id}/150/150`;
+            onError={(e: any) => {
+              e.currentTarget.src = getImageForContent("default");
             }}
           />
         </div>

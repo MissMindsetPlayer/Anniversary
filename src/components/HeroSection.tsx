@@ -1,9 +1,11 @@
 import { motion } from "motion/react";
 import { Sparkles, Heart } from "lucide-react";
+import { getImageForContent } from "../utils/imageMapper";
+import OptimizedImage from "./OptimizedImage";
 
 export default function HeroSection() {
-  // Use the high fidelity generated portrait
-  const coupleHeroImage = "/src/assets/images/anniversary_hero_1780126747048.png";
+  // Use the high fidelity generated portrait (selectable by content key)
+  const coupleHeroImage = getImageForContent("hero");
 
   return (
     <section className="relative w-full min-h-screen py-16 flex flex-col justify-center items-center px-4 overflow-hidden bg-[#050505]">
@@ -40,20 +42,17 @@ export default function HeroSection() {
             "25 वर्षांचे अतुट प्रेम, हास्य, त्याग, सोबत आणि गोड आठवणी. तुम्ही आम्हाला दाखवले आहे की खरे प्रेम केवळ स्वप्नांत नसते, तर ते प्रत्येक सरत्या वर्षागणिक अधिक घट्ट आणि बळकट होत जाते."
           </p>
 
-          {/* Quick Stats Panel with Glassmorphism */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-lg mx-auto lg:mx-0">
+          <div className="flex items-center gap-4 justify-center lg:justify-start mb-8">
             <div className="glass-panel p-3 rounded-lg text-center bg-white/5 border border-white/10">
-              <div className="font-serif-lux text-lg text-white font-medium">25</div>
-              <div className="text-[10px] text-luxury-dark-silver uppercase tracking-wider">वर्षे</div>
-            </div>
-            <div className="glass-panel p-3 rounded-lg text-center bg-white/5 border border-white/10">
-              <div className="font-serif-lux text-lg text-[#C0C0C0] font-medium">300</div>
+              <div className="font-serif-lux text-lg text-white font-medium">300</div>
               <div className="text-[10px] text-luxury-dark-silver uppercase tracking-wider">महिने</div>
             </div>
+
             <div className="glass-panel p-3 rounded-lg text-center bg-white/5 border border-white/10">
               <div className="font-serif-lux text-lg text-white font-medium">9,131</div>
               <div className="text-[10px] text-luxury-dark-silver uppercase tracking-wider">दिवस</div>
             </div>
+
             <div className="glass-panel p-3 rounded-lg text-center bg-white/5 border border-white/10">
               <div className="font-serif-lux text-lg text-[#C0C0C0] font-medium">2,19,144</div>
               <div className="text-[10px] text-luxury-dark-silver uppercase tracking-wider">तास</div>
@@ -84,12 +83,12 @@ export default function HeroSection() {
             <div className="absolute inset-2 border border-[#C0C0C0]/15 rounded-xl pointer-events-none z-10"></div>
 
             {/* Portrait display */}
-            <div className="relative w-full h-[450px] overflow-hidden rounded-lg bg-[#111]">
-              <img
+            <div className="relative w-full h-[520px] overflow-hidden rounded-lg bg-[#111]">
+              <OptimizedImage
                 src={coupleHeroImage}
                 alt="Silver Jubilee Couple Portrait"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="w-full h-full object-contain object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
               {/* Soft dark vignette */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent pointer-events-none z-10"></div>

@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useAnimation, Variant } from "motion/react";
 import { TimelineItem } from "../types";
 import { Calendar, Heart, Shield, Sparkles, Home, Milestone } from "lucide-react";
+import { getImageForContent } from "../utils/imageMapper";
+import OptimizedImage from "./OptimizedImage";
 
 export default function TimelineJourney() {
   const containerRef = useRef<HTMLDivElement>(null);
   
-  // High quality curated memories timeline
+  // High quality curated memories timeline — each photo tells the real story
   const timelineEvents: TimelineItem[] = [
     {
       id: "1",
@@ -14,52 +16,52 @@ export default function TimelineJourney() {
       title: "पवित्र विवाह बंध",
       category: "विवाह",
       description: "तो पवित्र आणि सर्वात सुंदर दिवस जेव्हा सविता आणि राजारामांनी एकमेकांच्या हातात हात देऊन, नवीन संसाराचा आरंभ केला आणि जन्मोजन्मी सोबत राहण्याची वचनं दिली.",
-      imageUrl: "/src/assets/images/wedding_vintage_1780126768129.png",
+      imageUrl: getImageForContent("wedding"),
       quote: "दोन हृदय, एक ताल आणि आयुष्यभराच्या अनंत प्रवासाची गोड सुरुवात."
     },
     {
       id: "2",
-      year: 2005,
+      year: 2003,
       title: "पालकत्वाचे पहिले पाऊल",
       category: "आशीर्वाद",
-      description: "त्यांच्या पहिल्या अपत्याचे - लाडक्या अंजलीचे घरात आगमन झाले आणि बाळाच्या रडण्याने-हसण्याने संसाराला एक नवा आनंद व पवित्र अर्थ मिळाला.",
-      imageUrl: "https://images.unsplash.com/photo-1519689680058-324335c77eb2?q=80&w=600&auto=format&fit=crop",
-      quote: "अंजलीच्या छोट्या हातांनी जेव्हा तुमची बोटे धरली, तेव्हा प्रेमाला एक नवा आकार मिळाला."
+      description: "त्यांच्या पहिल्या अपत्याचे - लाडक्या ऋतुजाचे घरात आगमन झाले आणि बाळाच्या रडण्याने-हसण्याने संसाराला एक नवा आनंद व पवित्र अर्थ मिळाला.",
+      imageUrl: getImageForContent("babyshower"),
+      quote: "ऋतुजाच्या छोट्या हातांनी जेव्हा तुमची बोटे धरली, तेव्हा प्रेमाला एक नवा आकार मिळाला."
     },
     {
       id: "3",
-      year: 2010,
+      year: 2005,
       title: "सुखी आणि पूर्ण परिवार",
       category: "पूर्णता",
-      description: "लाडक्या सोहमच्या आगमनाने चार जणांचा सुखी संसार पूर्ण झाला. मुलांच्या दंग्याने, खेळण्यांनी आणि बहीण-भावाच्या नात्याने घर गोड किलबिलाटाने भरून गेले.",
-      imageUrl: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=600&auto=format&fit=crop",
+      description: "लाडक्या सानिकाच्या आगमनाने चार जणांचा सुखी संसार पूर्ण झाला. मुलांच्या दंग्याने, खेळण्यांनी आणि बहीण-भावाच्या नात्याने घर गोड किलबिलाटाने भरून गेले.",
+      imageUrl: getImageForContent("family"),
       quote: "घराघरात आनंदाचे सूर उमटले आणि चौकोनी सुखी संसार पूर्ण झाला."
     },
     {
       id: "4",
-      year: 2015,
-      title: "स्वप्नातील हक्काचे घर",
-      category: "यश",
-      description: "रात्रंदिवस केलेले कठोर परिश्रम, सोसलेले अपार कष्ट आणि एक भक्कम निश्चय यातून त्यांनी एक सुंदर स्वप्नातील घर उभे केले, ज्याने आमच्या सुखी कुटुंबाला प्रेमळ छप्पर दिले.",
-      imageUrl: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?q=80&w=600&auto=format&fit=crop",
-      quote: "विटेवर वीट रचून तुम्ही आमचे हे सुंदर घर आणि समाधानी मंदिर तयार केले."
+      year: 2019,
+      title: "अडचणींमधील भक्कम ढाल",
+      category: "धैर्य",
+      description: "जेव्हा कोरोनाने साऱ्या जगाला घेरले होते, तेव्हा तुमच्या प्रेमाची आणि विश्वासाची ढाल आमच्या पाठीशी होती. तुमच्यामुळे आम्ही घरात सुरक्षित व आनंदी राहिलो. तुमच्या एकत्रित धैर्याने आणि जिद्दीने आम्ही या कठीण काळातही एकमेकांना आधार दिला.",
+      imageUrl: getImageForContent("couple_daily"),
+      quote: "बाहेर कितीही मोठे वादळ असले, तरी तुमच्या पंखांखाली आमचे घर नेहमीच सुरक्षित राहिले."
     },
     {
       id: "5",
-      year: 2020,
-      title: "अडचणींमधील भक्कम ढाल",
-      category: "धैर्य",
-      description: "जेव्हा जागतिक आव्हानांनी साऱ्या मानवतेला घेरले होते, तेव्हा तुमच्या प्रेमाची आणि विश्वासाची ढाल आमच्या पाठीशी होती. तुमच्यामुळे आम्ही घरात सुरक्षित व आनंदी राहिलो.",
-      imageUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop",
-      quote: "बाहेर कितीही मोठे वादळ असले, तरी तुमच्या पंखांखाली आमचे घर नेहमीच सुरक्षित राहिले."
+      year: 2021,
+      title: "स्वप्नातील हक्काचे घर",
+      category: "यश",
+      description: "रात्रंदिवस केलेले कठोर परिश्रम, सोसलेले अपार कष्ट आणि एक भक्कम निश्चय यातून त्यांनी एक सुंदर हक्काचे घर उभे केले, ज्याने आमच्या सुखी कुटुंबाला प्रेमळ छप्पर दिले. विटेवर वीट रचून तुम्ही आमचे स्वप्न साकार केले.",
+      imageUrl: getImageForContent("family_photo2"),
+      quote: "विटेवर वीट रचून तुम्ही आमचे हे सुंदर घर आणि समाधानी मंदिर तयार केले."
     },
     {
       id: "6",
       year: 2026,
       title: "भव्य 25 वा रौप्य सोहळा",
       category: "अनंत प्रेम",
-      description: "संयमाचे, आदराचे आणि निस्सीम सोबतीचे 25 सोनेरी वर्षे. 25 वर्षांच्या गोड आठवणी पाठीशी आणि समोर एक सुंदर भव्य भविष्यकाळ.",
-      imageUrl: "/src/assets/images/journey_walk_1780126810636.png",
+      description: "संयमाचे, आदराचे आणि निस्सीम सोबतीचे 25 सोनेरी वर्षे. 25 वर्षांच्या गोड आठवणी पाठीशी आणि समोर एक सुंदर भव्य भविष्यकाळ. संपूर्ण परिवार एकत्र येऊन हा रौप्य महोत्सव साजरा करत आहे.",
+      imageUrl: getImageForContent("family_photo"),
       quote: "ताऱ्यांच्या साक्षीने सजलेला हा 25 वर्षांचा समृद्ध सोहळा, जो खऱ्या निष्ठेची ग्वाही देतो."
     }
   ];
@@ -68,10 +70,10 @@ export default function TimelineJourney() {
   const getMilestoneIcon = (year: number) => {
     switch (year) {
       case 2001: return <Heart className="w-5 h-5 text-luxury-gold" />;
-      case 2005: return <Calendar className="w-5 h-5 text-luxury-silver" />;
-      case 2010: return <Sparkles className="w-5 h-5 text-luxury-gold" />;
-      case 2015: return <Home className="w-5 h-5 text-luxury-silver" />;
-      case 2020: return <Shield className="w-5 h-5 text-luxury-gold" />;
+      case 2003: return <Calendar className="w-5 h-5 text-luxury-silver" />;
+      case 2005: return <Sparkles className="w-5 h-5 text-luxury-gold" />;
+      case 2019: return <Shield className="w-5 h-5 text-luxury-silver" />;
+      case 2021: return <Home className="w-5 h-5 text-luxury-gold" />;
       default: return <Milestone className="w-5 h-5 text-luxury-silver" />;
     }
   };
@@ -233,20 +235,16 @@ function TimelineCard({ event, isEven, icon }: TimelineCardProps) {
           </div>
 
           {/* Photo Showcase Area */}
-          <div className="relative w-full h-52 mb-4 rounded-xl overflow-hidden group/img border border-white/10 shadow-inner bg-[#121212]">
+          <div className="relative w-full h-64 mb-4 rounded-xl overflow-hidden group/img border border-white/10 shadow-inner bg-[#121212]">
             {/* Smooth liquid lighting mask effect overlay */}
             <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-black/30 pointer-events-none z-10" />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-luxury-silver/10 to-transparent -translate-x-full group-hover/img:translate-x-full transition-transform duration-1000 ease-out pointer-events-none z-20"></div>
 
-            <img
+            <OptimizedImage
               src={event.imageUrl}
               alt={event.title}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500 ease-out"
-              onError={(e) => {
-                // Generous premium fallback gradient in case Unsplash suffers delays
-                e.currentTarget.src = `https://picsum.photos/seed/${event.year}/600/400?blur=1`;
-              }}
+              className="w-full h-full object-contain object-top group-hover/img:scale-105 transition-transform duration-500 ease-out"
             />
           </div>
 

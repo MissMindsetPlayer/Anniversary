@@ -4,11 +4,11 @@ import { Sparkles, Heart } from "lucide-react";
 import AudioPlayer from "./components/AudioPlayer";
 import RibbonReveal from "./components/RibbonReveal";
 import HeroSection from "./components/HeroSection";
-import LoveWordsSequence from "./components/LoveWordsSequence";
 import TimelineJourney from "./components/TimelineJourney";
 import MemoryBook from "./components/MemoryBook";
 import FamilyLegacy from "./components/FamilyLegacy";
 import GrandFinale from "./components/GrandFinale";
+import GallerySection from "./components/GallerySection";
 
 export default function App() {
   // Lock or fade sections based on ribbon cut progress state
@@ -66,14 +66,14 @@ export default function App() {
             {/* HERO INTRODUCTION */}
             <HeroSection />
 
-            {/* INTERACTIVE SHIFTING CORE WORDS */}
-            <LoveWordsSequence />
-
             {/* CHRONOLOGICAL MULTI-DIMENSIONAL TIMELINE */}
             <TimelineJourney />
 
             {/* THE HANDWRITTEN ALBUMS LEDGER */}
             <MemoryBook />
+
+            {/* INTERACTIVE FAMILY PHOTO GALLERY */}
+            <GallerySection />
 
             {/* DYNAMIC FAMILY ROOTS GRAPHICAL TREE */}
             <FamilyLegacy />
